@@ -20,6 +20,8 @@ export const mockTenderItems: TenderItem[] = [
     project_number: 'DEMO-2026-001',
     purchaser: '演示采购单位甲',
     fingerprint: 'mock-fingerprint-001',
+    amount: 1_200_000,
+    evidence: { amount: '预算金额 120 万元（演示字段）' },
   },
   {
     id: 'tender-demo-002',
@@ -34,6 +36,8 @@ export const mockTenderItems: TenderItem[] = [
     project_number: 'DEMO-2026-002',
     purchaser: '演示采购单位乙',
     fingerprint: 'mock-fingerprint-002',
+    amount: 680_000,
+    evidence: {},
   },
   {
     id: 'tender-demo-003',
@@ -53,6 +57,8 @@ export const mockTenderItems: TenderItem[] = [
     project_number: null,
     purchaser: '演示采购单位丙',
     fingerprint: 'mock-fingerprint-003',
+    amount: 360_000,
+    evidence: {},
   },
   {
     id: 'tender-demo-004',
@@ -67,5 +73,7 @@ export const mockTenderItems: TenderItem[] = [
     project_number: 'DEMO-2026-004',
     purchaser: '演示采购单位丁',
     fingerprint: 'mock-fingerprint-004',
+    amount: null,
+    evidence: {},
   },
 ]

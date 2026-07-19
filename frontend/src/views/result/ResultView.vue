@@ -16,7 +16,8 @@ import type { GeneratedDocument, TenderItem } from '@/types/domain'
 const route = useRoute()
 const router = useRouter()
 const store = useExecutionStore()
-const { current, items, documents, loading, error } = storeToRefs(store)
+const { current, items, itemsPage, itemsPageSize, itemsTotal, documents, loading, error } =
+  storeToRefs(store)
 const selected = ref<TenderItem | null>(null)
 const drawerVisible = ref(false)
 const executionId = computed(() => String(route.params.executionId))
@@ -28,7 +29,7 @@ function showDetail(item: TenderItem) {
 
 async function handleDownload(document: GeneratedDocument) {
   if (isMockEnabled) {
-    ElMessage.info('Mock 模式只展示下载入口，真实 Word 文件将在阶段 6 由后端生成。')
+    ElMessage.info('Mock 模式只展示下载入口，请切换至真实 API 模式生成 Word 文件。')
     return
   }
   try {
@@ -36,6 +37,14 @@ async function handleDownload(document: GeneratedDocument) {
     saveBlob(blob, document.filename)
   } catch (caught) {
     ElMessage.error(caught instanceof Error ? caught.message : '下载失败')
+  }
+}
+
+async function handlePageChange(page: number) {
+  try {
+    await store.fetchItems(executionId.value, page)
+  } catch {
+    ElMessage.error('公告列表加载失败')
   }
 }
 
@@ -95,21 +104,37 @@ onMounted(async () => {
           <template #header>
             <div class="card-header">
               <h2 class="section-title"><span class="title-index">1</span>公告列表</h2>
-              <span>共 {{ items.length }} 条演示数据</span>
+              <span>共 {{ current.statistics.final_count }} 条结果</span>
             </div>
           </template>
           <TenderTable :items="items" :loading="loading" @select="showDetail" />
+          <div v-if="itemsTotal > itemsPageSize" class="pagination-row">
+            <el-pagination
+              background
+              layout="prev, pager, next"
+              :current-page="itemsPage"
+              :page-size="itemsPageSize"
+              :total="itemsTotal"
+              @current-change="handlePageChange"
+            />
+          </div>
         </el-card>
 
         <aside>
           <el-card class="surface-card document-card" shadow="never">
             <div class="document-icon"><Files /></div>
             <h3>Word 汇总报告</h3>
-            <p>报告入口已按接口契约接入。阶段 1 不生成真实 DOCX。</p>
+            <p>
+              {{
+                isMockEnabled
+                  ? 'Mock 模式不生成真实文件。'
+                  : '后端已根据本次筛选结果生成可下载的 DOCX 报告。'
+              }}
+            </p>
             <div v-for="document in documents" :key="document.id" class="document-item">
               <div>
                 <strong>{{ document.filename }}</strong>
-                <span>演示文档元信息</span>
+                <span>{{ isMockEnabled ? '演示文档元信息' : '可下载的 Word 报告' }}</span>
               </div>
               <el-button type="primary" :icon="Download" @click="handleDownload(document)">
                 下载
@@ -217,6 +242,13 @@ onMounted(async () => {
 
 .result-list :deep(.el-card__body) {
   padding: 0;
+}
+
+.pagination-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 20px;
+  border-top: 1px solid #edf0f5;
 }
 
 .card-header {

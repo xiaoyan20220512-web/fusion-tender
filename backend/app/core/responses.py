@@ -5,6 +5,10 @@ from app.core.middleware import REQUEST_ID_HEADER, get_request_id
 from app.schemas.common import ApiError, ApiResponse
 
 
+def build_success_response[DataT](request: Request, data: DataT) -> ApiResponse[DataT]:
+    return ApiResponse[DataT](data=data, request_id=get_request_id(request))
+
+
 def build_error_response(
     request: Request,
     *,

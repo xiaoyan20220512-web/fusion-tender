@@ -6,12 +6,15 @@ export type RelativeUnit = 'day' | 'week' | 'month'
 export interface SearchIntent {
   original_query: string
   keywords: string[]
+  exclude_keywords: string[]
   region: string | null
   date_range_type: DateRangeType
   start_date: string
   end_date: string
   relative_value: number | null
   relative_unit: RelativeUnit | null
+  min_amount: number | null
+  max_amount: number | null
   execution_type: ExecutionType
   schedule_type: ScheduleType
   scheduled_at: string | null
@@ -47,6 +50,8 @@ export interface TenderItem {
   project_number: string | null
   purchaser: string | null
   fingerprint: string
+  amount: number | null
+  evidence: Record<string, unknown>
 }
 
 export type ExecutionStatus =

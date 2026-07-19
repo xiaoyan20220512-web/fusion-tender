@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "name": "示例公开 JSON 来源（默认停用）",
+      "enabled": false,
+      "endpoint": "https://api.example.invalid/tenders/search",
+      "method": "GET",
+      "params": {
+        "keyword": "{keywords}",
+        "region": "{region}",
+        "startDate": "{start_date}",
+        "endDate": "{end_date}"
+      },
+      "headers": {
+        "Authorization": "Bearer ${TENDER_SOURCE_TOKEN}"
+      },
+      "records_path": "data.items",
+      "fields": {
+        "title": "title",
+        "publish_date": "publishTime",
+        "source_url": "detailUrl",
+        "content": "content",
+        "summary": "summary",
+        "region": "region",
+        "project_number": "projectNumber",
+        "purchaser": "purchaser",
+        "amount": "budgetAmount",
+        "attachment_urls": "attachments"
+      },
+      "page_param": "page",
+      "start_page": 1,
+      "max_pages": 3
+    }
+  ]
+}

@@ -34,6 +34,35 @@ const hasSchedule = computed(() => intent.value.execution_type !== 'immediate')
       <el-form-item label="地区">
         <el-input v-model="intent.region" clearable placeholder="不限地区" />
       </el-form-item>
+      <el-form-item label="排除关键词">
+        <el-select
+          v-model="intent.exclude_keywords"
+          multiple
+          filterable
+          allow-create
+          default-first-option
+          placeholder="可选：输入后按回车添加"
+        />
+      </el-form-item>
+      <el-form-item label="金额范围（元）">
+        <div class="amount-range">
+          <el-input-number
+            v-model="intent.min_amount"
+            :min="0"
+            :step="10000"
+            :controls="false"
+            placeholder="最低金额"
+          />
+          <span>至</span>
+          <el-input-number
+            v-model="intent.max_amount"
+            :min="0"
+            :step="10000"
+            :controls="false"
+            placeholder="最高金额"
+          />
+        </div>
+      </el-form-item>
       <el-form-item label="查询日期" required class="date-field">
         <el-date-picker
           v-model="dateRange"
@@ -121,6 +150,17 @@ const hasSchedule = computed(() => intent.value.execution_type !== 'immediate')
 
 :deep(.el-select),
 :deep(.el-date-editor) {
+  width: 100%;
+}
+
+.amount-range {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.amount-range :deep(.el-input-number) {
   width: 100%;
 }
 

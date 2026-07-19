@@ -4,6 +4,7 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Bell, CircleCheck, Plus, VideoPause } from '@element-plus/icons-vue'
+import { isMockEnabled } from '@/api/http'
 import SubscriptionForm from '@/components/subscription/SubscriptionForm.vue'
 import SubscriptionTable from '@/components/subscription/SubscriptionTable.vue'
 import { useSubscriptionStore } from '@/stores/subscription'
@@ -94,7 +95,13 @@ onMounted(async () => {
       <div class="increment-note">
         <span>增量策略</span>
         <strong>按订阅隔离去重</strong>
-        <p>Mock 模式只演示交互；持久化增量将在阶段 7 实现。</p>
+        <p>
+          {{
+            isMockEnabled
+              ? 'Mock 模式仅演示交互，刷新后数据不会长期保存。'
+              : '每个订阅维护独立历史快照，只输出新增或内容发生变化的公告。'
+          }}
+        </p>
       </div>
     </div>
 

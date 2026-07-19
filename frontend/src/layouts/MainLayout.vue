@@ -59,8 +59,8 @@ function navigate(index: string) {
       <div class="sidebar-footer">
         <div class="status-dot"></div>
         <div>
-          <strong>{{ isMockEnabled ? '原型环境' : '服务已连接' }}</strong>
-          <span>{{ isMockEnabled ? 'Mock API 已启用' : 'Live API 模式' }}</span>
+          <strong>{{ isMockEnabled ? '原型环境' : '后端服务模式' }}</strong>
+          <span>{{ isMockEnabled ? 'Mock API 已启用' : '真实 API 已启用' }}</span>
         </div>
       </div>
     </aside>

@@ -12,8 +12,14 @@ export async function getExecution(id: string): Promise<Execution> {
   return response.data.data
 }
 
-export async function getExecutionItems(id: string): Promise<Page<TenderItem>> {
-  const response = await http.get<ApiResponse<Page<TenderItem>>>(`/executions/${id}/items`)
+export async function getExecutionItems(
+  id: string,
+  page = 1,
+  pageSize = 20,
+): Promise<Page<TenderItem>> {
+  const response = await http.get<ApiResponse<Page<TenderItem>>>(`/executions/${id}/items`, {
+    params: { page, page_size: pageSize },
+  })
   return response.data.data
 }
 

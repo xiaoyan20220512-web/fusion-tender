@@ -26,6 +26,11 @@ const emit = defineEmits<{
       </template>
     </el-table-column>
     <el-table-column prop="publish_date" label="发布时间" width="118" />
+    <el-table-column label="项目金额" width="130" align="right">
+      <template #default="{ row }">
+        {{ row.amount === null ? '—' : `${row.amount.toLocaleString('zh-CN')} 元` }}
+      </template>
+    </el-table-column>
     <el-table-column label="来源" width="130">
       <template #default="{ row }">
         <el-tag type="info" effect="plain" size="small">{{ row.source_name }}</el-tag>

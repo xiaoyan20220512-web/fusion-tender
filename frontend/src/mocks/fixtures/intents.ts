@@ -77,6 +77,34 @@ function resolveKeywords(query: string, region: string | null): string[] {
   return cleaned ? [cleaned.slice(0, 12)] : []
 }
 
+function resolveExcludeKeywords(query: string): string[] {
+  const match = query.match(/(?:排除|不含|不要|剔除)\s*([^，。；,;]+)/)
+  if (!match?.[1]) return []
+  return match[1]
+    .split(/[、/和与]/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+}
+
+function amountMultiplier(unit?: string): number {
+  if (unit === '亿') return 100_000_000
+  if (unit === '万') return 10_000
+  return 1
+}
+
+function resolveAmount(query: string): { min_amount: number | null; max_amount: number | null } {
+  const minimum = query.match(/(\d+(?:\.\d+)?)\s*(万|亿)?\s*(?:元)?\s*(?:以上|不少于|不低于)/)
+  const maximum = query.match(/(\d+(?:\.\d+)?)\s*(万|亿)?\s*(?:元)?\s*(?:以下|以内|不超过)/)
+  return {
+    min_amount: minimum?.[1]
+      ? Number(minimum[1]) * amountMultiplier(minimum[2])
+      : null,
+    max_amount: maximum?.[1]
+      ? Number(maximum[1]) * amountMultiplier(maximum[2])
+      : null,
+  }
+}
+
 export function buildMockIntent(originalQuery: string, referenceTime = new Date()): SearchIntent {
   const region = regionNames.find((name) => originalQuery.includes(name)) ?? null
   const daily = /每天/.test(originalQuery)
@@ -93,8 +121,10 @@ export function buildMockIntent(originalQuery: string, referenceTime = new Date(
   return {
     original_query: originalQuery,
     keywords: resolveKeywords(originalQuery, region),
+    exclude_keywords: resolveExcludeKeywords(originalQuery),
     region,
     ...resolveDateRange(originalQuery, referenceTime),
+    ...resolveAmount(originalQuery),
     execution_type: scheduled ? (runNow ? 'immediate_and_scheduled' : 'scheduled') : 'immediate',
     schedule_type: daily ? 'daily' : weekly ? 'weekly' : scheduled ? 'daily' : 'none',
     scheduled_at: null,

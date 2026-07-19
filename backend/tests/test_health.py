@@ -14,7 +14,7 @@ async def test_health_returns_typed_success_response(client: AsyncClient) -> Non
     assert payload["data"] == {
         "status": "healthy",
         "application": "TenderFusion API",
-        "version": "0.1.0",
+        "version": "0.2.0",
     }
     assert payload["error"] is None
     assert UUID(payload["request_id"])

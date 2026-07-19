@@ -1,25 +1,46 @@
-# 阶段 1 架构说明
+# TenderFusion 架构说明
 
-## 边界
-
-阶段 1 只实现前端产品原型、TypeScript 类型、API 客户端、Mock 服务和测试，不包含真实爬虫、后端业务、调度器或 Word 生成。
-
-## 前端数据流
+## 总体数据流
 
 ```text
-View -> Pinia Store / API Service -> Axios Client -> Mock Adapter 或 FastAPI
+自然语言查询
+  -> 意图解析与人工确认
+  -> 立即执行 / 创建订阅
+  -> 并发运行来源适配器
+  -> 标准化、条件过滤、项目级去重
+  -> 订阅快照增量判断
+  -> SQLite 持久化
+  -> 前端结果展示 + Word 报告
 ```
 
-- 页面只依赖 `src/api/` 暴露的接口函数。
-- Mock 通过 `axios-mock-adapter` 挂载到同一个 Axios 实例。
-- Mock 执行进度由 Mock 服务根据任务状态计算；页面只轮询接口，不在组件内伪造进度。
-- 当 `VITE_USE_MOCK=false` 时，请求直接发送给后端。
+## 前端
 
-## 约定
+Vue 3 页面通过 Pinia 和 `src/api/` 访问后端，组件不直接构造业务结果。`VITE_USE_MOCK=true` 时，同一 Axios 客户端挂载本地 Mock Adapter；设为 `false` 时请求进入 FastAPI。生产构建禁止启用 Mock。
 
-- JSON 字段使用 `snake_case`，与后续 Pydantic Schema 保持一致。
-- 日期使用 `YYYY-MM-DD`，日期时间使用 ISO 8601。
-- 星期使用 ISO 编号：1 为周一，7 为周日。
+## 后端分层
+
+- `api`：路由、请求校验和 HTTP 状态码。
+- `services`：执行、订阅、调度和文档生成的业务编排。
+- `repositories`：SQLAlchemy 数据访问。
+- `intent`：确定性中文规则解析和结构化校验。
+- `crawlers`：统一来源接口、演示来源和配置化 JSON 来源。
+- `processing`：文本标准化、条件过滤、指纹、内容哈希和跨来源合并。
+- `models/db`：SQLite 持久化；可通过数据库 URL替换数据库。
+
+来源之间相互隔离并并发执行。每个来源有独立超时和状态，部分来源异常不会直接丢弃其他来源结果。
+
+## 去重与增量
+
+项目编号存在时，它是项目指纹的首选依据；否则使用标题、采购人、地区和发布日期生成指纹，并用标题和采购人相似度辅助跨站归并。订阅以“订阅 ID + 项目指纹”保存历史内容哈希，区分 `new`、`updated` 和 `unchanged`。
+
+## 时间和数据约定
+
+- JSON 使用 `snake_case`。
+- 日期使用 `YYYY-MM-DD`，时间使用 ISO 8601。
+- 星期采用 ISO 编号，1 为周一、7 为周日。
 - 默认时区为 `Asia/Shanghai`。
-- 相对日期在订阅中保留原始相对规则，每次执行由后端重新解析。
+- 相对日期保存在意图快照中；当前规则解析在创建任务时确定具体日期范围。
 
+## 安全边界
+
+数据库、生成文档、Cookie、Token 和本地来源配置均不提交 Git。真实来源仅应在公开访问或明确授权范围内接入，并遵守访问频率、站点条款和适用法律。

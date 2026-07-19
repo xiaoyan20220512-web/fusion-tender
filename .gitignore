@@ -13,8 +13,12 @@ __pycache__/
 .env.local
 .env.*.local
 *.log
+~$*.docx
 .DS_Store
 .idea/
 .vscode/
 backend/data/generated/
 backend/data/playwright/
+backend/data/*.db
+backend/data/*.db-*
+backend/config/sources.local.json

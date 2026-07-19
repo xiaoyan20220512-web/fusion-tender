@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
+import { isMockEnabled } from '@/api/http'
 import { parseIntent } from '@/api/intents'
 import IntentEditor from '@/components/query/IntentEditor.vue'
 import type { SearchIntent, SubscriptionCreate } from '@/types/domain'
@@ -59,7 +60,11 @@ function handleSubmit() {
 <template>
   <el-dialog v-model="visible" title="创建查询订阅" width="760px" destroy-on-close>
     <div class="dialog-copy">
-      输入自然语言并确认定时条件。阶段 1 只创建 Mock 订阅，不会进行外部发送。
+      {{
+        isMockEnabled
+          ? '当前为 Mock 模式，订阅仅用于交互演示。'
+          : '输入自然语言并确认定时条件，系统将创建可持续执行的增量订阅。'
+      }}
     </div>
     <div class="query-row">
       <el-input

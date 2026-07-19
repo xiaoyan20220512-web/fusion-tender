@@ -1,18 +1,24 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Link } from '@element-plus/icons-vue'
 import type { TenderItem } from '@/types/domain'
 
-defineProps<{
+const props = defineProps<{
   item: TenderItem | null
 }>()
 
 const visible = defineModel<boolean>({ required: true })
+const evidenceEntries = computed(() => Object.entries(props.item?.evidence ?? {}))
+
+function formatAmount(value: number | null): string {
+  return value === null ? '—' : `${value.toLocaleString('zh-CN')} 元`
+}
 </script>
 
 <template>
   <el-drawer v-model="visible" size="520px" title="公告详情">
     <template v-if="item">
-      <div class="demo-label">演示数据</div>
+      <div v-if="item.source_name.includes('演示')" class="demo-label">演示数据</div>
       <h2>{{ item.title }}</h2>
       <div class="detail-meta">
         <span>{{ item.publish_date }}</span>
@@ -24,11 +30,20 @@ const visible = defineModel<boolean>({ required: true })
           item.project_number ?? '—'
         }}</el-descriptions-item>
         <el-descriptions-item label="采购人">{{ item.purchaser ?? '—' }}</el-descriptions-item>
+        <el-descriptions-item label="项目金额">{{ formatAmount(item.amount) }}</el-descriptions-item>
       </el-descriptions>
       <h3>核心内容</h3>
       <p class="summary">{{ item.summary }}</p>
       <h3>清洗后正文</h3>
       <p class="content">{{ item.content }}</p>
+      <template v-if="evidenceEntries.length">
+        <h3>字段证据</h3>
+        <el-descriptions :column="1" border size="small">
+          <el-descriptions-item v-for="[field, value] in evidenceEntries" :key="field" :label="field">
+            {{ Array.isArray(value) ? value.join('；') : String(value) }}
+          </el-descriptions-item>
+        </el-descriptions>
+      </template>
       <h3>附件链接</h3>
       <div v-if="item.attachment_urls.length" class="attachments">
         <el-link
