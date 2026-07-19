@@ -1,0 +1,71 @@
+import type { TenderItem } from '@/types/domain'
+
+export const mockTenderItems: TenderItem[] = [
+  {
+    id: 'tender-demo-001',
+    title: '数据中心计算服务器设备采购项目招标公告（演示数据）',
+    publish_date: '2026-07-12',
+    source_name: '演示来源 A',
+    source_url: 'https://source-a.example.invalid/tender/001',
+    content:
+      '本记录仅用于前端原型演示。项目计划采购计算服务器、管理节点及配套服务，具体数量和参数以真实公告为准。',
+    summary: '采购计算服务器及配套服务，包含设备交付、安装调试和验收。',
+    attachment_urls: [
+      {
+        name: '采购需求（演示附件）.pdf',
+        url: 'https://source-a.example.invalid/attachment/001.pdf',
+      },
+    ],
+    region: '安徽',
+    project_number: 'DEMO-2026-001',
+    purchaser: '演示采购单位甲',
+    fingerprint: 'mock-fingerprint-001',
+  },
+  {
+    id: 'tender-demo-002',
+    title: '云平台服务器扩容及集成服务采购公告（演示数据）',
+    publish_date: '2026-07-09',
+    source_name: '演示来源 B',
+    source_url: 'https://source-b.example.invalid/tender/002',
+    content: '本记录仅用于前端原型演示。采购内容包括机架式服务器、存储扩容和系统集成服务。',
+    summary: '服务器与存储扩容项目，要求提供集成部署和售后支持。',
+    attachment_urls: [],
+    region: '安徽',
+    project_number: 'DEMO-2026-002',
+    purchaser: '演示采购单位乙',
+    fingerprint: 'mock-fingerprint-002',
+  },
+  {
+    id: 'tender-demo-003',
+    title: '智能计算中心服务器维保服务竞争性磋商（演示数据）',
+    publish_date: '2026-07-04',
+    source_name: '演示来源 A',
+    source_url: 'https://source-a.example.invalid/tender/003',
+    content: '本记录仅用于前端原型演示。服务范围包括硬件巡检、故障处理和备件保障。',
+    summary: '计算中心服务器年度维保，包含巡检、备件和应急响应。',
+    attachment_urls: [
+      {
+        name: '磋商文件（演示附件）.docx',
+        url: 'https://source-a.example.invalid/attachment/003.docx',
+      },
+    ],
+    region: '安徽',
+    project_number: null,
+    purchaser: '演示采购单位丙',
+    fingerprint: 'mock-fingerprint-003',
+  },
+  {
+    id: 'tender-demo-004',
+    title: '政务云节点服务器更新项目采购意向（演示数据）',
+    publish_date: '2026-06-28',
+    source_name: '演示来源 B',
+    source_url: 'https://source-b.example.invalid/tender/004',
+    content: '本记录仅用于前端原型演示。拟更新云节点服务器并完成旧设备迁移。',
+    summary: '更新政务云节点服务器，包含数据迁移和上线保障。',
+    attachment_urls: [],
+    region: '安徽',
+    project_number: 'DEMO-2026-004',
+    purchaser: '演示采购单位丁',
+    fingerprint: 'mock-fingerprint-004',
+  },
+]

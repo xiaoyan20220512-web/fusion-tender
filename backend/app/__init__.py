@@ -1,0 +1,1 @@
+"""TenderFusion backend application."""
